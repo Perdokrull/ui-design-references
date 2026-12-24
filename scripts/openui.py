@@ -461,13 +461,15 @@ def cmd_update(args: argparse.Namespace) -> None:
 def cmd_info(args: argparse.Namespace) -> None:
     index = load_index()
     tags = load_tags()
-    log = subprocess.run(
-        ["git", "-C", str(DATA), "log", "-1", "--format=%h %ad %s", "--date=short"],
-        capture_output=True, text=True,
-    )
+    commit = ""
+    if (DATA / ".git").exists():
+        log = subprocess.run(
+            ["git", "-C", str(DATA), "log", "-1", "--format=%h %ad %s", "--date=short"],
+            capture_output=True, text=True,
+        )
+        commit = log.stdout.strip()
     print(f"skill dir: {SKILL_DIR}")
     print(f"data dir: {DATA}")
-    commit = log.stdout.strip()
     print(f"upstream commit: {commit or 'bundled snapshot (run update to fetch the git checkout)'}")
     print(f"apps: {len(index['apps'])}")
     print(f"references: {len(index['entries'])}")
