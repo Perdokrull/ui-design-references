@@ -1,0 +1,15 @@
+# Media downloaded on demand by scripts/openui.py media
+.cache/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# A git checkout created inside data/ by `openui.py update`
+data/.git/
