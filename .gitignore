@@ -13,3 +13,6 @@ Thumbs.db
 
 # A git checkout created inside data/ by `openui.py update`
 data/.git/
+
+# Local tool artifact
+/rtk/
